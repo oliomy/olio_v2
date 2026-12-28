@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OLIO">
+    <meta property="og:title" content="<%= seo.title %>">
+    <meta property="og:description" content="<%= seo.description %>">
+    <meta property="og:url" content="<%= seo.canonical %>">
+    <meta property="og:image" content="<%= seo.image %>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= seo.title %>">
+    <meta name="twitter:description" content="<%= seo.description %>">
+    <meta name="twitter:image" content="<%= seo.image %>">
+    <script type="application/ld+json"><%- JSON.stringify(seo.schema).replace(/</g, "\\u003c") %></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="layout">
+            <!-- Logo -->
+            <a href="/" aria-label="OLIO home">
+                <img src="/logo.png" height="50" alt="MY OLIO Logo" class="header-logo">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/talent">Explore Talent</a></li>
+                    <li><a href="/repos">Repositories</a></li>
+                    <li><a href="/promote">Promote Your Work</a></li>
+                    <li><a href="/about">About</a></li>
+                </ul>
+            </nav>
+
+            <!-- Desktop Buttons -->
+            <div class="buttons desktop-buttons">
+                <a class="login-button" href="/promote">Get Started</a>
+            </div>
+
+            <!-- Mobile Hamburger Icon -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Mobile Slide-out Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <a href="/" aria-label="OLIO home">
+                    <img src="/logo.png" height="40" alt="MY OLIO Logo">
+                </a>
+                <button class="close-menu-btn" id="closeMenuBtn">&times;</button>
+            </div>
+            <nav class="mobile-nav">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/talent">Explore Talent</a></li>
+                    <li><a href="/repos">Repositories</a></li>
+                    <li><a href="/promote">Promote Your Work</a></li>
+                    <li><a href="/about">About</a></li>
+                </ul>
+                <div class="mobile-menu-buttons">
+                    <a href="/promote" class="login-button">Get Started</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="grid-overlay"></div>
+            <div class="noise"></div>
+        </div>
+
+        <div class="layout">
+            <div class="eyebrow">
+                <span class="dot"></span>
+                THE GLOBAL DEVELOPER ECOSYSTEM
+            </div>
+
+            <h1>
+                Where <span class="gradient-text">Developers</span><br>
+                Meet <span class="gradient-text">Ideas & Innovation.</span>
+            </h1>
+
+            <p>
+                Discover exceptional developers, explore groundbreaking
+                GitHub projects, and put your work in the spotlight.
+                Everything the developer community needs to connect,
+                create, and grow — all in one place.
+            </p>
+
+            <div class="buttons">
+                <a class="secondary-button" href="/repos">
+                    Discover Repositories
+                </a>
+
+                <a class="primary-button" href="/talent">
+                    Explore Talent
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+
+                <a class="secondary-button" href="/promote">
+                    Promote Your Work
+                </a>
+            </div>
+
+            <div class="trust">
+                <span><b>Discover</b> Exceptional Talent</span>
+                <span><b>Explore</b> Open Source Innovation</span>
+                <span><b>Showcase</b> Your Potential</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="trending-section">
+        <div class="trending-container">
+
+            <!-- Section Heading -->
+            <div class="section-heading">
+                <div class="section-eyebrow">
+                    <span class="dot"></span>
+                    EXPLORE OPEN SOURCE
+                </div>
+
+                <div class="heading-content">
+                    <div class="heading-text">
+                        <h2>
+                            Discover Projects Worth
+                            <span class="gradient-text">Exploring.</span>
+                        </h2>
+                        <p>
+                            Explore exceptional GitHub repositories, discover innovative tools, and find projects that
+                            inspire your next big idea.
+                        </p>
+                    </div>
+
+                    <a href="/repos" class="view-all-button">
+                        Explore All Repositories
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Repo Grid -->
+            <div class="repo-grid">
+
+                <!-- Card 1 -->
+                <article class="repo-card">
+                    <div class="repo-top">
+                        <div class="repo-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                            </svg>
+                        </div>
+                        <span class="repo-label">Trending</span>
+                    </div>
+
+                    <h3>owner / awesome-project</h3>
+                    <p>An innovative open-source project designed to simplify modern development workflows.</p>
+
+                    <div class="repo-tags">
+                        <span>JavaScript</span>
+                        <span>Open Source</span>
+                    </div>
+
+                    <div class="repo-meta">
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                            2.4k
+                        </span>
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="18" r="3"></circle>
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="18" cy="6" r="3"></circle>
+                                <path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path>
+                                <path d="M12 12v3"></path>
+                            </svg>
+                            320
+                        </span>
+                    </div>
+
+                    <a href="/repos?q=awesome-project" class="repo-link">
+                        Explore Repository
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="repo-card">
+                    <div class="repo-top">
+                        <div class="repo-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                        </div>
+                        <span class="repo-label">Popular</span>
+                    </div>
+
+                    <h3>owner / developer-tool</h3>
+                    <p>A powerful toolkit that helps developers build better applications with less effort.</p>
+
+                    <div class="repo-tags">
+                        <span>TypeScript</span>
+                        <span>Node.js</span>
+                    </div>
+
+                    <div class="repo-meta">
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                            1.8k
+                        </span>
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="18" r="3"></circle>
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="18" cy="6" r="3"></circle>
+                                <path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path>
+                                <path d="M12 12v3"></path>
+                            </svg>
+                            210
+                        </span>
+                    </div>
+
+                    <a href="/repos?q=developer-tool" class="repo-link">
+                        Explore Repository
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="repo-card">
+                    <div class="repo-top">
+                        <div class="repo-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                                <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+                            </svg>
+                        </div>
+                        <span class="repo-label">Open Source</span>
+                    </div>
+
+                    <h3>owner / modern-framework</h3>
+                    <p>A modern framework for building fast, scalable and maintainable web applications.</p>
+
+                    <div class="repo-tags">
+                        <span>React</span>
+                        <span>Web Dev</span>
+                    </div>
+
+                    <div class="repo-meta">
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                            1.2k
+                        </span>
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="18" r="3"></circle>
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="18" cy="6" r="3"></circle>
+                                <path d="M18 9v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path>
+                                <path d="M12 12v3"></path>
+                            </svg>
+                            180
+                        </span>
+                    </div>
+
+                    <a href="/repos?q=modern-framework" class="repo-link">
+                        Explore Repository
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+    <section class="developers-section">
+        <div class="developers-container">
+
+            <!-- Section Heading -->
+            <div class="section-heading">
+                <div class="section-eyebrow">
+                    <span class="dot"></span>
+                    MEET THE DEVELOPERS
+                </div>
+
+                <div class="heading-content">
+                    <div class="heading-text">
+                        <h2>
+                            Meet the Minds Behind
+                            <span class="gradient-text">Great Ideas.</span>
+                        </h2>
+                        <p>
+                            Discover talented developers from around the world, explore their expertise, and connect
+                            with the people building tomorrow's technology.
+                        </p>
+                    </div>
+
+                    <a href="/talent" class="view-all-button">
+                        Explore All Developers
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Developer Profiles Grid -->
+            <div class="dev-grid">
+
+                <!-- Profile Card 1 -->
+                <article class="dev-card">
+                    <div class="dev-top">
+                        <div class="dev-avatar" style="background-image: url('https://i.pravatar.cc/150?img=32');">
+                        </div>
+                        <span class="dev-badge">Full Stack</span>
+                    </div>
+
+                    <div class="dev-info">
+                        <h3>Alexandra Chen</h3>
+                        <p class="dev-role">Senior Full Stack Developer</p>
+                    </div>
+
+                    <p class="dev-bio">
+                        Building scalable web applications with 6+ years of experience in React, Node.js, and Cloud
+                        Architecture.
+                    </p>
+
+                    <div class="dev-tags">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>AWS</span>
+                    </div>
+
+                    <div class="dev-footer">
+                        <a href="/talent?q=Alexandra%20Chen" class="dev-link">
+                            View Profile
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </a>
+                        <span class="dev-status"><span class="status-dot"></span> Available</span>
+                    </div>
+                </article>
+
+                <!-- Profile Card 2 -->
+                <article class="dev-card">
+                    <div class="dev-top">
+                        <div class="dev-avatar" style="background-image: url('https://i.pravatar.cc/150?img=11');">
+                        </div>
+                        <span class="dev-badge">Frontend & Backend</span>
+                    </div>
+
+                    <div class="dev-info">
+                        <h3>David Osei</h3>
+                        <p class="dev-role">Software Engineer</p>
+                    </div>
+
+                    <p class="dev-bio">
+                        Passionate about building seamless user experiences and robust APIs. Expert in Next.js and
+                        Python microservices.
+                    </p>
+
+                    <div class="dev-tags">
+                        <span>Next.js</span>
+                        <span>Python</span>
+                        <span>GraphQL</span>
+                    </div>
+
+                    <div class="dev-footer">
+                        <a href="/talent?q=David%20Osei" class="dev-link">
+                            View Profile
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </a>
+                        <span class="dev-status"><span class="status-dot"></span> Available</span>
+                    </div>
+                </article>
+
+                <!-- Profile Card 3 -->
+                <article class="dev-card">
+                    <div class="dev-top">
+                        <div class="dev-avatar" style="background-image: url('https://i.pravatar.cc/150?img=68');">
+                        </div>
+                        <span class="dev-badge">AI & Software</span>
+                    </div>
+
+                    <div class="dev-info">
+                        <h3>Priya Sharma</h3>
+                        <p class="dev-role">AI & Software Developer</p>
+                    </div>
+
+                    <p class="dev-bio">
+                        Specialized in machine learning models and integrating AI solutions into modern software
+                        applications.
+                    </p>
+
+                    <div class="dev-tags">
+                        <span>Python</span>
+                        <span>TensorFlow</span>
+                        <span>LLMs</span>
+                    </div>
+
+                    <div class="dev-footer">
+                        <a href="/talent?q=Priya%20Sharma" class="dev-link">
+                            View Profile
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </a>
+                        <span class="dev-status"><span class="status-dot"></span> Available</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Bottom CTA Section -->
+            <div class="dev-bottom-cta">
+                <p>Your skills deserve to be discovered. Showcase your talent and put your work in the spotlight.</p>
+                <a href="/promote" class="create-profile-btn">
+                    Create Your Developer Profile
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+    <!-- ========================================================
+     EXPLORE BY TECHNOLOGY SECTION
+     ======================================================== -->
+    <section class="tech-section" id="technologies">
+        <div class="tech-container">
+
+            <!-- Section Heading -->
+            <div class="section-heading">
+                <div class="section-eyebrow">
+                    <span class="dot"></span>
+                    FIND YOUR TECH STACK
+                </div>
+
+                <div class="heading-content">
+                    <div class="heading-text">
+                        <h2>
+                            Explore Projects by
+                            <span class="gradient-text">Technology.</span>
+                        </h2>
+                        <p>
+                            From modern JavaScript frameworks to powerful AI tools, discover open-source projects built
+                            with the technologies you love.
+                        </p>
+                    </div>
+
+                    <a href="/repos" class="view-all-button">
+                        Explore All Technologies
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Technology Grid -->
+            <div class="tech-grid">
+
+                <!-- JavaScript -->
+                <a href="/repos?language=JavaScript" class="tech-card">
+                    <div class="tech-icon icon-js">
+                        <i class="fa-brands fa-js"></i>
+                    </div>
+                    <div class="tech-info">
+                        <span class="tech-name">JavaScript</span>
+                        <span class="tech-count">12.4k Projects</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right tech-arrow"></i>
+                </a>
+
+                <!-- TypeScript -->
+                <a href="/repos?language=TypeScript" class="tech-card">
+                    <div class="tech-icon icon-ts">
+                        <i class="fa-brands fa-square-js"></i>
+                    </div>
+                    <div class="tech-info">
+                        <span class="tech-name">TypeScript</span>
+                        <span class="tech-count">8.2k Projects</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right tech-arrow"></i>
+                </a>
+
+                <!-- Python -->
+                <a href="/repos?language=Python" class="tech-card">
+                    <div class="tech-icon icon-py">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <div class="tech-info">
+                        <span class="tech-name">Python</span>
+                        <span class="tech-count">15.1k Projects</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right tech-arrow"></i>
+                </a>
+
+                <!-- React -->
+                <a href="/repos?q=React" class="tech-card">
+                    <div class="tech-icon icon-react">
+                        <i class="fa-brands fa-react"></i>
+                    </div>
+                    <div class="tech-info">
+                        <span class="tech-name">React</span>
+                        <span class="tech-count">9.8k Projects</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right tech-arrow"></i>
+                </a>
+
+                <!-- Node.js -->
+                <a href="/repos?q=Node.js" class="tech-card">
+                    <div class="tech-icon icon-node">
+                        <i class="fa-brands fa-node-js"></i>
+                    </div>
+                    <div class="tech-info">
+                        <span class="tech-name">Node.js</span>
+                        <span class="tech-count">7.5k Projects</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right tech-arrow"></i>
+                </a>
+
+                <!-- PHP -->
+                <a href="/repos?q=PHP" class="tech-card">
+                    <div class="tech-icon icon-php">
+                        <i class="fa-brands fa-php"></i>
+                    </div>
+                    <div class="tech-info">
+                        <span class="tech-name">PHP</span>
+                        <span class="tech-count">4.3k Projects</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right tech-arrow"></i>
+                </a>
+
+                <!-- AI & ML -->
+                <a href="/repos?q=AI%20ML" class="tech-card">
+                    <div class="tech-icon icon-ai">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div class="tech-info">
+                        <span class="tech-name">AI & ML</span>
+                        <span class="tech-count">5.1k Projects</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right tech-arrow"></i>
+                </a>
+
+                <!-- Go -->
+                <a href="/repos?language=Go" class="tech-card">
+                    <div class="tech-icon icon-go">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div class="tech-info">
+                        <span class="tech-name">Go</span>
+                        <span class="tech-count">2.8k Projects</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right tech-arrow"></i>
+                </a>
+
+            </div>
+
+            <!-- Supporting Line -->
+            <div class="tech-footer-note">
+                <p>Find the right tools, discover new technologies, and get inspired by what developers are building.
+                </p>
+            </div>
+
+        </div>
+    </section>
+    <!-- ========================================================
+     PROMOTE YOUR WORK SECTION
+     ======================================================== -->
+    <section class="promote-section">
+        <div class="promote-container">
+
+            <!-- Left Side: Content -->
+            <div class="promote-content">
+                <div class="section-eyebrow">
+                    <span class="dot"></span>
+                    PUT YOUR WORK IN THE SPOTLIGHT
+                </div>
+
+                <h2>
+                    Give Your Work the
+                    <span class="gradient-text">Visibility It Deserves.</span>
+                </h2>
+
+                <p class="promote-desc">
+                    Whether you're a developer, creator, or startup, OLIO helps you showcase your work to a community
+                    that values technology and innovation. Promote your developer profile, GitHub projects, products, or
+                    services and get discovered.
+                </p>
+
+                <!-- Highlights List -->
+                <div class="promote-highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-icon">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="highlight-text">
+                            <h4>Promote Your Profile</h4>
+                            <p>Showcase your skills and experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-item">
+                        <div class="highlight-icon">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <div class="highlight-text">
+                            <h4>Feature Your Project</h4>
+                            <p>Put your GitHub repository or product in the spotlight.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-item">
+                        <div class="highlight-icon">
+                            <i class="fa-solid fa-users-rays"></i>
+                        </div>
+                        <div class="highlight-text">
+                            <h4>Reach the Community</h4>
+                            <p>Get visibility among developers and tech enthusiasts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="promote-actions">
+                    <a href="/promote" class="primary-btn">
+                        Promote Your Work
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="/promote" class="secondary-btn">
+                        Explore Promotion Options
+                    </a>
+                </div>
+
+                <p class="supporting-line">Great work deserves to be seen. Make your next project easier to discover.
+                </p>
+            </div>
+
+            <!-- Right Side: Visual Element (Abstract Cards) -->
+            <div class="promote-visual">
+                <!-- Floating Card 1 -->
+                <div class="floating-card card-1">
+                    <div class="fc-header">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Featured Repo</span>
+                    </div>
+                    <div class="fc-body">
+                        <span class="fc-title">awesome-project</span>
+                        <span class="fc-meta"><i class="fa-solid fa-star"></i> 2.4k</span>
+                    </div>
+                </div>
+
+                <!-- Floating Card 2 -->
+                <div class="floating-card card-2">
+                    <div class="fc-header">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <span>Top Developer</span>
+                    </div>
+                    <div class="fc-body">
+                        <span class="fc-title">Alexandra Chen</span>
+                        <span class="fc-meta">Available for hire</span>
+                    </div>
+                </div>
+
+                <!-- Main Glowing Orb Behind Cards -->
+                <div class="visual-glow"></div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ========================================================
+     LATEST PROJECTS SECTION
+     ======================================================== -->
+    <section class="latest-section">
+        <div class="latest-container">
+
+            <!-- Section Heading -->
+            <div class="section-heading">
+                <div class="heading-top">
+                    <div class="section-eyebrow">
+                        <span class="dot"></span>
+                        FRESH FROM THE COMMUNITY
+                    </div>
+                    <a href="/repos" class="view-all-button">
+                        Explore Latest Projects
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="heading-content">
+                    <div class="heading-text">
+                        <h2>
+                            Explore What
+                            <span class="gradient-text">Developers Are Building.</span>
+                        </h2>
+                        <p>
+                            Discover recently added GitHub repositories, explore fresh ideas, and find useful tools and
+                            projects created by developers around the world.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filters (Tabs) -->
+            <div class="project-filters">
+                <button type="button" class="filter-btn active" data-nav="/repos?sort=updated">Recently Added</button>
+                <button type="button" class="filter-btn" data-nav="/repos?q=tools">Open Source Tools</button>
+                <button type="button" class="filter-btn" data-nav="/repos?q=developer%20utilities">Developer Utilities</button>
+                <button type="button" class="filter-btn" data-nav="/repos?q=web%20app">Web &amp; App Projects</button>
+            </div>
+
+            <!-- Latest Projects Grid -->
+            <div class="latest-grid">
+
+                <!-- Project Card 1 -->
+                <article class="latest-card">
+                    <div class="lc-header">
+                        <div class="lc-icon">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <div class="lc-title-group">
+                            <h3>nextjs-ecommerce-starter</h3>
+                            <span class="lc-author">by vercel-labs</span>
+                        </div>
+                    </div>
+                    <p class="lc-desc">
+                        A complete, production-ready e-commerce boilerplate built with Next.js 14, Tailwind CSS, and
+                        Stripe.
+                    </p>
+                    <div class="lc-footer">
+                        <div class="lc-meta">
+                            <span class="lang"><span class="lang-dot" style="background: #f1e05a;"></span>
+                                JavaScript</span>
+                            <span class="stars"><i class="fa-solid fa-star"></i> 1.2k</span>
+                        </div>
+                        <a href="/repos?q=nextjs-ecommerce-starter"
+                            class="lc-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project Card 2 -->
+                <article class="latest-card">
+                    <div class="lc-header">
+                        <div class="lc-icon">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="lc-title-group">
+                            <h3>llm-prompt-optimizer</h3>
+                            <span class="lc-author">by ai-community</span>
+                        </div>
+                    </div>
+                    <p class="lc-desc">
+                        A Python library designed to automatically optimize and test prompts for Large Language Models.
+                    </p>
+                    <div class="lc-footer">
+                        <div class="lc-meta">
+                            <span class="lang"><span class="lang-dot" style="background: #3572A5;"></span> Python</span>
+                            <span class="stars"><i class="fa-solid fa-star"></i> 850</span>
+                        </div>
+                        <a href="/repos?q=llm-prompt-optimizer" class="lc-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project Card 3 -->
+                <article class="latest-card">
+                    <div class="lc-header">
+                        <div class="lc-icon">
+                            <i class="fa-brands fa-react"></i>
+                        </div>
+                        <div class="lc-title-group">
+                            <h3>react-ui-components</h3>
+                            <span class="lc-author">by design-system</span>
+                        </div>
+                    </div>
+                    <p class="lc-desc">
+                        A highly customizable, accessible component library for React applications. Built with
+                        TypeScript.
+                    </p>
+                    <div class="lc-footer">
+                        <div class="lc-meta">
+                            <span class="lang"><span class="lang-dot" style="background: #3178c6;"></span>
+                                TypeScript</span>
+                            <span class="stars"><i class="fa-solid fa-star"></i> 2.1k</span>
+                        </div>
+                        <a href="/repos?q=react-ui-components" class="lc-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project Card 4 -->
+                <article class="latest-card">
+                    <div class="lc-header">
+                        <div class="lc-icon">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <div class="lc-title-group">
+                            <h3>go-cli-boilerplate</h3>
+                            <span class="lc-author">by dev-tools-inc</span>
+                        </div>
+                    </div>
+                    <p class="lc-desc">
+                        A fast and lightweight CLI application framework written in Go. Includes built-in testing and
+                        CI/CD templates.
+                    </p>
+                    <div class="lc-footer">
+                        <div class="lc-meta">
+                            <span class="lang"><span class="lang-dot" style="background: #00ADD8;"></span> Go</span>
+                            <span class="stars"><i class="fa-solid fa-star"></i> 430</span>
+                        </div>
+                        <a href="/repos?q=go-cli-boilerplate" class="lc-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project Card 5 -->
+                <article class="latest-card">
+                    <div class="lc-header">
+                        <div class="lc-icon">
+                            <i class="fa-brands fa-node-js"></i>
+                        </div>
+                        <div class="lc-title-group">
+                            <h3>realtime-chat-api</h3>
+                            <span class="lc-author">by backend-masters</span>
+                        </div>
+                    </div>
+                    <p class="lc-desc">
+                        Scalable WebSocket API for real-time chat applications. Built with Node.js, Express, and Redis.
+                    </p>
+                    <div class="lc-footer">
+                        <div class="lc-meta">
+                            <span class="lang"><span class="lang-dot" style="background: #f1e05a;"></span>
+                                JavaScript</span>
+                            <span class="stars"><i class="fa-solid fa-star"></i> 920</span>
+                        </div>
+                        <a href="/repos?q=realtime-chat-api" class="lc-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project Card 6 -->
+                <article class="latest-card">
+                    <div class="lc-header">
+                        <div class="lc-icon">
+                            <i class="fa-brands fa-php"></i>
+                        </div>
+                        <div class="lc-title-group">
+                            <h3>laravel-cms-core</h3>
+                            <span class="lc-author">by opensource-php</span>
+                        </div>
+                    </div>
+                    <p class="lc-desc">
+                        A modular, headless CMS built on top of Laravel. Perfect for managing content for modern
+                        frontend apps.
+                    </p>
+                    <div class="lc-footer">
+                        <div class="lc-meta">
+                            <span class="lang"><span class="lang-dot" style="background: #4F5D95;"></span> PHP</span>
+                            <span class="stars"><i class="fa-solid fa-star"></i> 1.5k</span>
+                        </div>
+                        <a href="/repos?q=laravel-cms-core" class="lc-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Supporting Line -->
+            <div class="latest-footer-note">
+                <p>Always something new to discover. Find your next favorite project on OLIO.</p>
+            </div>
+
+        </div>
+    </section>
+    <!-- ========================================================
+     FINAL CALL TO ACTION SECTION
+     ======================================================== -->
+    <section class="final-cta-section">
+        <!-- Background Elements -->
+        <div class="cta-bg">
+            <div class="cta-orb orb-1"></div>
+            <div class="cta-orb orb-2"></div>
+            <div class="cta-grid"></div>
+        </div>
+
+        <div class="cta-container">
+            <!-- Content -->
+            <div class="cta-content">
+                <div class="section-eyebrow">
+                    <span class="dot"></span>
+                    BE PART OF THE COMMUNITY
+                </div>
+
+                <h2>
+                    Build Something Great.
+                    <span class="gradient-text">Let the World Discover It.</span>
+                </h2>
+
+                <p class="cta-desc">
+                    Whether you're building projects, growing your developer career, or exploring new technologies, OLIO
+                    gives you a place to connect with ideas and opportunities.
+                </p>
+
+                <!-- Buttons -->
+                <div class="cta-actions">
+                    <a href="/talent" class="primary-btn">
+                        Explore OLIO
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="/promote" class="secondary-btn">
+                        Showcase Your Work
+                    </a>
+                </div>
+
+                <!-- Supporting Line -->
+                <p class="supporting-line">
+                    Your next discovery, connection, or opportunity starts here.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- ========================================================
+     PRICING SECTION (LIGHT THEME)
+     ======================================================== -->
+    <section class="pricing-section">
+        <div class="pricing-container">
+
+            <!-- Section Heading -->
+            <div class="pricing-heading">
+                <div class="section-eyebrow">
+                    <span class="dot"></span>
+                    PROMOTION PLANS
+                </div>
+                <h2>
+                    Get Your Work Noticed.
+                    <span class="gradient-text">Choose Your Spotlight.</span>
+                </h2>
+                <p>
+                    Choose a promotion plan that fits your goals. Give your developer profile, GitHub project, or
+                    product more visibility across the OLIO community.
+                </p>
+            </div>
+
+            <!-- Pricing Cards Grid -->
+            <div class="pricing-grid">
+
+                <!-- Plan 1: Starter -->
+                <div class="pricing-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Starter Spotlight</h3>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount">5</span>
+                            <span class="period">/ 7 days</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> One featured placement</li>
+                        <li><i class="fa-solid fa-check"></i> Promote a profile or project</li>
+                        <li><i class="fa-solid fa-check"></i> Sponsored listing label</li>
+                    </ul>
+                    <a href="/promote" class="plan-btn outline-btn">Get Started</a>
+                </div>
+
+                <!-- Plan 2: Featured (Popular) -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3 class="plan-name">Featured Spotlight</h3>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount">15</span>
+                            <span class="period">/ 30 days</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Extended featured placement</li>
+                        <li><i class="fa-solid fa-check"></i> Promote a profile or project</li>
+                        <li><i class="fa-solid fa-check"></i> Sponsored listing label</li>
+                    </ul>
+                    <a href="/promote" class="plan-btn primary-btn">Get Started</a>
+                </div>
+
+                <!-- Plan 3: Homepage -->
+                <div class="pricing-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Homepage Spotlight</h3>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount">29</span>
+                            <span class="period">/ 30 days</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Homepage featured placement</li>
+                        <li><i class="fa-solid fa-check"></i> Highlight your project or profile</li>
+                        <li><i class="fa-solid fa-check"></i> Premium visibility placement</li>
+                    </ul>
+                    <a href="/promote" class="plan-btn outline-btn">Get Started</a>
+                </div>
+
+            </div>
+
+            <!-- Bottom CTA -->
+            <div class="pricing-bottom">
+                <a href="/promote" class="primary-cta-btn">
+                    Get Started with Promotion
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <p class="supporting-line">More visibility for your work. Simple plans, transparent pricing.</p>
+            </div>
+
+        </div>
+    </section>
+    <!-- ========================================================
+     FOOTER SECTION
+     ======================================================== -->
+    <footer class="olio-footer">
+        <div class="footer-container">
+
+            <!-- Top Section: Brand & Links -->
+            <div class="footer-grid">
+
+                <!-- Brand Column -->
+                <div class="footer-brand" id="about">
+                    <a href="/" class="footer-logo" aria-label="OLIO home">
+                        <!-- Aap yahan apna logo image daal sakte hain -->
+                        <img src="dark-logo.png" height="50" alt="OLIO Logo" />
+                    </a>
+                    <p class="brand-desc">
+                        OLIO is a global developer ecosystem where developers showcase their talent, discover innovative
+                        GitHub projects, and bring great ideas into the spotlight.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links Column 1 (Explore) -->
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="/talent">Discover Talent</a></li>
+                        <li><a href="/repos">GitHub Repositories</a></li>
+                        <li><a href="/repos">Latest Projects</a></li>
+                        <li><a href="/#technologies">Technologies</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links Column 2 (For Developers) -->
+                <div class="footer-links">
+                    <h4>For Developers</h4>
+                    <ul>
+                        <li><a href="/promote">Create Your Profile</a></li>
+                        <li><a href="/promote">Promote Your Work</a></li>
+                        <li><a href="/promote">Submit a Project</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links Column 3 (Company) -->
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about">About OLIO</a></li>
+                        <li><a href="/promote">Services</a></li>
+                        <li><a href="mailto:info@olio.my?subject=Contact%20OLIO">Contact</a></li>
+                        <li><a href="mailto:info@olio.my?subject=Privacy%20Policy%20Inquiry%20%E2%80%94%20OLIO">Privacy Policy</a></li>
+                        <li><a href="mailto:info@olio.my?subject=Terms%20of%20Service%20Inquiry%20%E2%80%94%20OLIO">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Section: Copyright & Tagline -->
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 OLIO. All rights reserved.</p>
+                <p class="tagline">Built for Developers. Driven by Innovation.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="/script.js?v=2"></script>
+</body>
+
+</html>

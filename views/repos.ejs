@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <meta name="robots" content="<%= error ? "noindex,follow" : "index,follow,max-image-preview:large" %>">
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OLIO">
+    <meta property="og:title" content="<%= seo.title %>">
+    <meta property="og:description" content="<%= seo.description %>">
+    <meta property="og:url" content="<%= seo.canonical %>">
+    <meta property="og:image" content="<%= seo.image %>">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="<%= seo.title %>">
+    <meta name="twitter:description" content="<%= seo.description %>">
+    <meta name="twitter:image" content="<%= seo.image %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/repos.css?v=3">
+    <% if (seo.prev) { %><link rel="prev" href="<%= seo.prev %>"><% } %>
+    <% if (seo.next) { %><link rel="next" href="<%= seo.next %>"><% } %>
+    <script type="application/ld+json"><%- JSON.stringify(seo.schema).replace(/</g, "\\u003c") %></script>
+</head>
+<body class="explore-body">
+    <header class="site-header">
+        <div class="layout">
+            <a href="/" aria-label="OLIO home"><img src="/logo.png" height="44" alt="OLIO" class="header-logo"></a>
+            <nav class="desktop-nav" aria-label="Main navigation"><ul>
+                <li><a href="/">Home</a></li><li><a href="/talent">Explore Talent</a></li><li><a href="/repos" aria-current="page">Repositories</a></li>
+                <li><a href="/promote">Promote Your Work</a></li><li><a href="/about">About</a></li>
+            </ul></nav>
+            <div class="buttons desktop-buttons"><a class="login-button" href="/promote">Get Started</a></div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-header"><a href="/"><img src="/logo.png" height="40" alt="OLIO"></a><button class="close-menu-btn" id="closeMenuBtn" aria-label="Close menu">&times;</button></div>
+            <nav class="mobile-nav" aria-label="Mobile navigation"><ul><li><a href="/">Home</a></li><li><a href="/talent">Explore Talent</a></li><li><a href="/repos">Repositories</a></li><li><a href="/promote">Promote Your Work</a></li><li><a href="/about">About</a></li></ul><div class="mobile-menu-buttons"><a class="login-button" href="/promote">Get Started</a></div></nav>
+        </div>
+    </header>
+
+    <main class="explore-page">
+        <div class="explore-backdrop" aria-hidden="true"></div>
+        <div class="explore-container">
+            <div class="explore-heading">
+                <span class="explore-eyebrow"><span></span> OPEN SOURCE DISCOVERY</span>
+                <h1>Find your next <span>great project.</span></h1>
+                <p>Explore GitHub repositories built by developers around the world.</p>
+            </div>
+
+            <form class="explore-search" action="/repos" method="get" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <label class="sr-only" for="repo-query">Search repositories</label>
+                <input id="repo-query" name="q" type="search" maxlength="100" value="<%= query %>" placeholder="Search projects, tools, or keywords">
+                <% if (language) { %><input type="hidden" name="language" value="<%= language %>"><% } %>
+                <button type="submit">Search</button>
+            </form>
+
+            <nav class="explore-categories" aria-label="Filter repositories by language">
+                <span>Popular:</span>
+                <% const repoCategories = [["All", ""], ["JavaScript", "JavaScript"], ["TypeScript", "TypeScript"], ["Python", "Python"], ["Go", "Go"], ["Rust", "Rust"], ["Java", "Java"]]; %>
+                <% repoCategories.forEach(([label, value]) => { %>
+                    <a href="<%= categoryUrl(value) %>" class="category-chip <%= language === value ? "is-active" : "" %>" <%= language === value ? 'aria-current="page"' : "" %>><%= label %></a>
+                <% }) %>
+            </nav>
+
+            <div class="results-bar"><p><strong><%= resultCount.toLocaleString("en") %></strong> repositories <%= query || language ? "match your filters" : "to explore" %></p><span>Sorted by stars <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i></span></div>
+            <% if (error) { %>
+                <div class="explore-notice" role="status"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><div><strong>GitHub data is temporarily unavailable.</strong><p><%= error %></p><a href="/repos">Try again</a></div></div>
+            <% } else if (!repositories.length) { %>
+                <div class="explore-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><h2>No repositories found</h2><p>Try another keyword or language.</p></div>
+            <% } else { %>
+                <section class="repo-results-grid" aria-label="GitHub repositories">
+                    <% repositories.forEach(repository => { %>
+                        <article class="explore-card repo-card" data-language="<%= repository.language || "Other" %>">
+                            <div class="card-topline"><a class="repo-owner" href="<%= repository.owner.html_url %>" target="_blank" rel="noopener noreferrer"><img src="<%= repository.owner.avatar_url %>" alt="" width="28" height="28" loading="lazy"><span><%= repository.owner.login %></span></a><i class="fa-brands fa-github card-github" aria-hidden="true"></i></div>
+                            <h2><a href="/repos/<%= encodeURIComponent(repository.owner.login) %>/<%= encodeURIComponent(repository.name) %>"><%= repository.name %><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></h2>
+                            <p class="card-description"><%= repository.description || "Open source project on GitHub." %></p>
+                            <div class="repo-topics"><% (repository.topics || []).slice(0, 3).forEach(topic => { %><span><%= topic %></span><% }); %></div>
+                            <div class="repo-card-footer"><span class="repo-language"><i></i><%= repository.language || "Other" %></span><span><i class="fa-solid fa-star" aria-hidden="true"></i> <%= repository.stargazers_count.toLocaleString("en") %></span><span><i class="fa-solid fa-code-fork" aria-hidden="true"></i> <%= repository.forks_count.toLocaleString("en") %></span></div>
+                        </article>
+                    <% }) %>
+                </section>
+            <% } %>
+
+            <% if (pageCount > 1) { %>
+                <nav class="explore-pagination" aria-label="Repository result pages">
+                    <% if (page > 1) { %><a class="pagination-arrow" rel="prev" href="<%= pageUrl(page - 1) %>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</a><% } else { %><span class="pagination-arrow is-disabled">Previous</span><% } %>
+                    <span class="pagination-label">Page <strong><%= page %></strong> of <%= pageCount %></span>
+                    <% if (page < pageCount) { %><a class="pagination-arrow" rel="next" href="<%= pageUrl(page + 1) %>">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><% } else { %><span class="pagination-arrow is-disabled">Next</span><% } %>
+                </nav>
+            <% } %>
+        </div>
+    </main>
+    <footer class="explore-footer"><div class="explore-container"><a href="/">OLIO</a><span>Built for developers. Driven by innovation.</span><a href="/talent">Discover developers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></footer>
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <meta name="robots" content="<%= !user ? "noindex,follow" : (seo.robots || "index,follow,max-image-preview:large") %>">
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <% if (seo.keywords && seo.keywords.length) { %><meta name="keywords" content="<%= seo.keywords.join(", ") %>"><% } %>
+    <meta property="og:type" content="profile"><meta property="og:site_name" content="OLIO">
+    <meta property="og:title" content="<%= seo.ogTitle || seo.title %>"><meta property="og:description" content="<%= seo.ogDescription || seo.description %>">
+    <meta property="og:url" content="<%= seo.canonical %>"><meta property="og:image" content="<%= seo.ogImage || seo.image %>"><meta property="og:image:alt" content="<%= seo.imageAlt || seo.title %>">
+    <meta name="twitter:card" content="<%= seo.twitterCard || "summary_large_image" %>"><meta name="twitter:title" content="<%= seo.twitterTitle || seo.ogTitle || seo.title %>">
+    <meta name="twitter:description" content="<%= seo.twitterDescription || seo.ogDescription || seo.description %>"><meta name="twitter:image" content="<%= seo.twitterImage || seo.ogImage || seo.image %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/repos.css?v=3"><link rel="stylesheet" href="/talent-profile.css?v=8">
+    <script type="application/ld+json"><%- JSON.stringify(seo.schema).replace(/</g, "\\u003c") %></script>
+</head>
+<body class="explore-body profile-body">
+    <header class="site-header"><div class="layout">
+        <a href="/" aria-label="OLIO home"><img src="/logo.png" height="44" alt="OLIO" class="header-logo"></a>
+        <nav class="desktop-nav" aria-label="Main navigation"><ul><li><a href="/">Home</a></li><li><a href="/talent" aria-current="page">Explore Talent</a></li><li><a href="/repos">Repositories</a></li><li><a href="/promote">Promote Your Work</a></li><li><a href="/about">About</a></li></ul></nav>
+        <div class="buttons desktop-buttons"><a class="login-button" href="/promote">Get Started</a></div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div><div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-header"><a href="/"><img src="/logo.png" height="40" alt="OLIO"></a><button class="close-menu-btn" id="closeMenuBtn" aria-label="Close menu">&times;</button></div><nav class="mobile-nav" aria-label="Mobile navigation"><ul><li><a href="/">Home</a></li><li><a href="/talent">Explore Talent</a></li><li><a href="/repos">Repositories</a></li><li><a href="/promote">Promote Your Work</a></li><li><a href="/about">About</a></li></ul><div class="mobile-menu-buttons"><a class="login-button" href="/promote">Get Started</a></div></nav></div></header>
+
+    <main class="profile-page">
+        <% if (!user) { %>
+            <section class="profile-not-found"><span class="explore-eyebrow"><span></span> OLIO DEVELOPER PROFILE</span><h1><%= notFound ? "Profile not found" : "Profile temporarily unavailable" %></h1><p><%= error || "This GitHub profile is not available." %></p><div class="profile-fallback-actions"><a class="profile-primary-action" href="/talent"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to talent</a><% if (!notFound) { %><a class="profile-secondary-action" href="/talent/<%= encodeURIComponent(username) %>"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Try again</a><% } %></div></section>
+        <% } else { %>
+            <div class="profile-container">
+                <div class="profile-ad-row">
+                    <% if (sponsoredAd) { %>
+                        <a class="profile-sponsored-ad" href="<%= sponsoredAd.redirectUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Sponsored: <%= sponsoredAd.serviceName %> by <%= sponsoredAd.name %>" data-sponsored-ad data-ad-name="<%= sponsoredAd.name %>" data-ad-service="<%= sponsoredAd.serviceName %>" data-ad-destination="<%= sponsoredAd.redirectUrl %>" data-ad-context="Talent profile: @<%= username %>">
+                            <span class="sponsored-avatar"><% if (sponsoredAd.image) { %><img src="<%= sponsoredAd.image %>" alt="" width="46" height="46" data-fallback="<%= sponsoredAd.name.trim().charAt(0).toUpperCase() %>"><% } else { %><span class="sponsored-avatar-fallback"><%= sponsoredAd.name.trim().charAt(0).toUpperCase() %></span><% } %><i aria-hidden="true"></i></span>
+                            <span class="sponsored-copy"><strong><%= sponsoredAd.serviceName %></strong><span><%= sponsoredAd.name %></span><small><%= sponsoredAd.demo ? "Sponsored demo" : "Sponsored" %></small></span>
+                            <span class="sponsored-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    <% } %>
+                    <a class="profile-ad-apply" href="/promote" aria-label="Apply to advertise on OLIO"><span class="apply-ad-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span><span><strong>Apply for ad</strong><small>Promote your work</small></span><i class="fa-solid fa-arrow-up-right-from-square apply-ad-arrow" aria-hidden="true"></i></a>
+                </div>
+                <div class="sponsored-ad-toast" id="sponsoredAdToast" role="status" aria-live="polite" hidden></div>
+                <a class="profile-back" href="/talent"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Explore talent</a>
+                <section class="profile-hero">
+                    <div class="profile-hero-glow" aria-hidden="true"></div>
+                    <div class="profile-identity">
+                        <div class="profile-avatar-wrap"><img class="profile-avatar" src="<%= user.avatar_url %>" alt="<%= user.name || user.login %> profile photo" width="112" height="112"><span class="profile-avatar-status" aria-label="GitHub profile"></span></div>
+                        <div class="profile-intro"><span class="profile-kicker"><i class="fa-brands fa-github" aria-hidden="true"></i> DEVELOPER PROFILE</span><h1><%= user.name || user.login %></h1><p class="profile-handle">@<%= user.login %><% if (user.pronouns) { %><span> · <%= user.pronouns %></span><% } %></p>
+                            <% if (user.bio) { %><p class="profile-bio"><%= user.bio %></p><% } else { %><p class="profile-bio profile-bio-muted">Developer sharing work and ideas on GitHub.</p><% } %>
+                            <div class="profile-meta"><% if (user.location) { %><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i><%= user.location %></span><% } %><% if (user.company) { %><span><i class="fa-solid fa-building" aria-hidden="true"></i><%= user.company %></span><% } %><% if (user.blog) { %><span><i class="fa-solid fa-link" aria-hidden="true"></i><a href="<%= /^https?:\/\//i.test(user.blog) ? user.blog : `https://${user.blog}` %>" target="_blank" rel="noopener noreferrer"><%= user.blog.replace(/^https?:\/\//i, "").replace(/\/$/, "") %></a></span><% } %></div>
+                        </div>
+                        <div class="profile-actions"><a class="profile-primary-action" href="<%= user.html_url %>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub profile <i class="fa-solid fa-arrow-up-right-from-square profile-action-out" aria-hidden="true"></i></a><% if (user.blog) { %><a class="profile-secondary-action" href="<%= /^https?:\/\//i.test(user.blog) ? user.blog : `https://${user.blog}` %>" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe" aria-hidden="true"></i> Personal website</a><% } %></div>
+                    </div>
+                    <div class="profile-stats" aria-label="GitHub statistics"><div><strong><%= user.public_repos.toLocaleString("en") %></strong><span>Public repositories</span></div><div><strong><%= user.followers.toLocaleString("en") %></strong><span>Followers</span></div><div><strong><%= user.following.toLocaleString("en") %></strong><span>Following</span></div><div><strong><%= new Date(user.created_at).getFullYear() %></strong><span>Joined GitHub</span></div></div>
+                </section>
+
+                <div class="profile-content-grid">
+                    <section class="profile-section profile-work-section">
+                        <div class="profile-section-heading"><div><span class="profile-section-eyebrow">A FEW THINGS I’VE BUILT</span><h2>Selected work</h2></div><a href="<%= user.html_url %>?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                        <% if (repositories.length) { %><div class="profile-project-grid"><% repositories.forEach(repository => { %>
+                            <article class="profile-project"><div class="project-title-row"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><a href="<%= repository.html_url %>" target="_blank" rel="noopener noreferrer"><%= repository.name %></a></div><p><%= repository.description || "A public project by " + user.login + "." %></p><div class="project-meta"><% if (repository.language) { %><span class="project-language"><i></i><%= repository.language %></span><% } %><span><i class="fa-solid fa-star" aria-hidden="true"></i><%= repository.stargazers_count.toLocaleString("en") %></span><span><i class="fa-solid fa-code-fork" aria-hidden="true"></i><%= repository.forks_count.toLocaleString("en") %></span></div></article>
+                        <% }) %></div><% } else { %><div class="profile-empty-work"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><p>No public repositories to show yet.</p></div><% } %>
+                    </section>
+                    <aside class="profile-aside">
+                        <section class="profile-section profile-tech-section"><span class="profile-section-eyebrow">TOOLS & LANGUAGES</span><h2>Technologies</h2><% if (technologies.length) { %><div class="profile-tech-list"><% technologies.forEach((technology, index) => { %><span class="profile-tech"><i class="tech-dot tech-dot-<%= index %>"></i><%= technology %></span><% }) %></div><p class="profile-aside-note">Based on languages in recent public projects.</p><% } else { %><p class="profile-aside-note">Project languages will show here when available.</p><% } %></section>
+                        <section class="profile-spotlight"><span class="spotlight-icon"><i class="fa-solid fa-sparkles" aria-hidden="true"></i></span><div><h2>Made to be discovered.</h2><p>This profile is powered by public GitHub activity.</p></div></section>
+                    </aside>
+                </div>
+            </div>
+        <% } %>
+    </main>
+    <footer class="explore-footer"><div class="explore-container"><a href="/">OLIO</a><span>Built for developers. Driven by innovation.</span><a href="/talent">Discover more people <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></footer>
+    <script src="/script.js"></script>
+    <script src="/profile-ad.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <meta name="robots" content="<%= notFound ? "noindex,follow" : (seo.robots || "index,follow,max-image-preview:large") %>">
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <% if (seo.keywords && seo.keywords.length) { %><meta name="keywords" content="<%= seo.keywords.join(", ") %>"><% } %>
+    <meta property="og:type" content="website"><meta property="og:site_name" content="OLIO">
+    <meta property="og:title" content="<%= seo.ogTitle || seo.title %>"><meta property="og:description" content="<%= seo.ogDescription || seo.description %>">
+    <meta property="og:url" content="<%= seo.canonical %>"><meta property="og:image" content="<%= seo.ogImage || seo.image %>"><meta property="og:image:alt" content="<%= seo.imageAlt || seo.title %>">
+    <meta name="twitter:card" content="<%= seo.twitterCard || "summary_large_image" %>"><meta name="twitter:title" content="<%= seo.twitterTitle || seo.ogTitle || seo.title %>">
+    <meta name="twitter:description" content="<%= seo.twitterDescription || seo.ogDescription || seo.description %>"><meta name="twitter:image" content="<%= seo.twitterImage || seo.ogImage || seo.image %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/repos.css?v=3"><link rel="stylesheet" href="/repo-detail.css"><link rel="stylesheet" href="/talent-profile.css?v=8">
+    <script type="application/ld+json"><%- JSON.stringify(seo.schema).replace(/</g, "\\u003c") %></script>
+</head>
+<body class="explore-body repo-detail-body">
+    <header class="site-header"><div class="layout">
+        <a href="/" aria-label="OLIO home"><img src="/logo.png" height="44" alt="OLIO" class="header-logo"></a>
+        <nav class="desktop-nav" aria-label="Main navigation"><ul><li><a href="/">Home</a></li><li><a href="/talent">Explore Talent</a></li><li><a href="/repos" aria-current="page">Repositories</a></li><li><a href="/promote">Promote Your Work</a></li><li><a href="/about">About</a></li></ul></nav>
+        <div class="buttons desktop-buttons"><a class="login-button" href="/promote">Get Started</a></div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div><div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-header"><a href="/"><img src="/logo.png" height="40" alt="OLIO"></a><button class="close-menu-btn" id="closeMenuBtn" aria-label="Close menu">&times;</button></div><nav class="mobile-nav" aria-label="Mobile navigation"><ul><li><a href="/">Home</a></li><li><a href="/talent">Explore Talent</a></li><li><a href="/repos">Repositories</a></li><li><a href="/promote">Promote Your Work</a></li><li><a href="/about">About</a></li></ul><div class="mobile-menu-buttons"><a class="login-button" href="/promote">Get Started</a></div></nav></div></header>
+
+    <main class="repo-detail-page">
+        <% if (notFound) { %>
+            <section class="repo-missing"><span class="explore-eyebrow"><span></span> OPEN SOURCE PROJECT</span><h1>Repository unavailable</h1><p><%= error %></p><a href="/repos" class="repo-detail-primary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to repositories</a></section>
+        <% } else { %>
+            <div class="repo-detail-container">
+                <div class="profile-ad-row">
+                    <% if (sponsoredAd) { %>
+                        <a class="profile-sponsored-ad" href="<%= sponsoredAd.redirectUrl %>" target="_blank" rel="noopener noreferrer" aria-label="Sponsored: <%= sponsoredAd.serviceName %> by <%= sponsoredAd.name %>" data-sponsored-ad data-ad-name="<%= sponsoredAd.name %>" data-ad-service="<%= sponsoredAd.serviceName %>" data-ad-destination="<%= sponsoredAd.redirectUrl %>" data-ad-context="Repository: <%= repository.owner.login %>/<%= repository.name %>">
+                            <span class="sponsored-avatar"><% if (sponsoredAd.image) { %><img src="<%= sponsoredAd.image %>" alt="" width="46" height="46" data-fallback="<%= sponsoredAd.name.trim().charAt(0).toUpperCase() %>"><% } else { %><span class="sponsored-avatar-fallback"><%= sponsoredAd.name.trim().charAt(0).toUpperCase() %></span><% } %><i aria-hidden="true"></i></span>
+                            <span class="sponsored-copy"><strong><%= sponsoredAd.serviceName %></strong><span><%= sponsoredAd.name %></span><small><%= sponsoredAd.demo ? "Sponsored demo" : "Sponsored" %></small></span>
+                            <span class="sponsored-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    <% } %>
+                    <a class="profile-ad-apply" href="/promote" aria-label="Apply to advertise on OLIO"><span class="apply-ad-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span><span><strong>Apply for ad</strong><small>Promote your work</small></span><i class="fa-solid fa-arrow-up-right-from-square apply-ad-arrow" aria-hidden="true"></i></a>
+                </div>
+                <nav class="repo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><a href="/repos">Repositories</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><%= repository.owner.login %> / <%= repository.name %></span></nav>
+                <section class="repo-detail-hero">
+                    <div class="repo-hero-top"><a class="repo-detail-owner" href="<%= repository.owner.html_url %>" target="_blank" rel="noopener noreferrer"><img src="<%= repository.owner.avatar_url %>" alt="" width="38" height="38"><span><small>CREATED BY</small><strong><%= repository.owner.login %></strong></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><span class="repo-public-pill"><i></i> Public repository</span></div>
+                    <h1><%= repository.name %></h1>
+                    <p class="repo-detail-description"><%= repository.description || "An open source project shared on GitHub." %></p>
+                    <% if (repository.topics && repository.topics.length) { %><div class="repo-detail-topics"><% repository.topics.slice(0, 8).forEach(topic => { %><a href="/repos?q=<%= encodeURIComponent(topic) %>"><%= topic %></a><% }) %></div><% } %>
+                    <div class="repo-detail-actions"><a class="repo-detail-primary" href="<%= downloadUrl %>"><i class="fa-solid fa-download" aria-hidden="true"></i> Download ZIP</a><a class="repo-detail-secondary" href="<%= repository.html_url %>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                    <div class="repo-detail-stats"><div><i class="fa-solid fa-star" aria-hidden="true"></i><strong><%= repository.stargazers_count.toLocaleString("en") %></strong><span>Stars</span></div><div><i class="fa-solid fa-code-fork" aria-hidden="true"></i><strong><%= repository.forks_count.toLocaleString("en") %></strong><span>Forks</span></div><div><i class="fa-regular fa-eye" aria-hidden="true"></i><strong><%= repository.watchers_count.toLocaleString("en") %></strong><span>Watching</span></div><div><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><strong><%= repository.open_issues_count.toLocaleString("en") %></strong><span>Open issues</span></div></div>
+                </section>
+
+                <div class="repo-detail-layout">
+                    <div class="repo-detail-main">
+                        <section class="repo-detail-panel repo-about-panel"><div class="repo-panel-heading"><span class="repo-panel-icon"><i class="fa-regular fa-compass" aria-hidden="true"></i></span><div><span class="profile-section-eyebrow">PROJECT OVERVIEW</span><h2>About this repository</h2></div></div><p><%= repository.description || "This public project is available on GitHub." %></p>
+                            <% if (readme) { %><div class="repo-readme"><span><i class="fa-regular fa-file-lines" aria-hidden="true"></i> README snapshot</span><p><%= readme %><%= readme.length >= 520 ? "…" : "" %></p></div><% } %>
+                        </section>
+                        <% if (contents.length) { %><section class="repo-detail-panel repo-files-panel"><div class="repo-panel-heading"><span class="repo-panel-icon"><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span><div><span class="profile-section-eyebrow">INSIDE THE PROJECT</span><h2>Repository structure</h2></div><a href="<%= repository.html_url %>/tree/<%= encodeURIComponent(repository.default_branch) %>" target="_blank" rel="noopener noreferrer">Browse all <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div><div class="repo-file-list"><% contents.forEach(item => { %><a href="<%= item.html_url %>" target="_blank" rel="noopener noreferrer"><i class="fa-<%= item.type === "dir" ? "solid fa-folder" : "regular fa-file-lines" %>" aria-hidden="true"></i><span><%= item.name %></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><% }) %></div></section><% } %>
+                    </div>
+                    <aside class="repo-detail-sidebar">
+                        <section class="repo-detail-panel repo-language-panel"><span class="profile-section-eyebrow">BUILT WITH</span><h2>Languages</h2><% if (languages.length) { %><div class="repo-language-bar"><% languages.forEach(language => { %><i title="<%= language.name %> <%= language.percent %>%" style="width:<%= Math.max(language.percent, 2) %>%"></i><% }) %></div><div class="repo-language-list"><% languages.forEach(language => { %><div><span><i></i><%= language.name %></span><strong><%= language.percent %>%</strong></div><% }) %></div><% } else { %><p class="repo-sidebar-muted">Language details are not available.</p><% } %></section>
+                        <section class="repo-detail-panel repo-facts-panel"><span class="profile-section-eyebrow">PROJECT DETAILS</span><h2>At a glance</h2><dl><div><dt><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Default branch</dt><dd><%= repository.default_branch %></dd></div><div><dt><i class="fa-regular fa-clock" aria-hidden="true"></i> Last updated</dt><dd><time datetime="<%= repository.pushed_at || repository.updated_at %>"><%= new Date(repository.pushed_at || repository.updated_at).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }) %></time></dd></div><div><dt><i class="fa-regular fa-scale-balanced" aria-hidden="true"></i> License</dt><dd><%= repository.license ? repository.license.name : "Not specified" %></dd></div></dl></section>
+                        <a class="repo-download-callout" href="<%= downloadUrl %>"><span class="repo-download-icon"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></span><span><strong>Take it with you</strong><small>Download the source as a ZIP archive.</small></span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                    </aside>
+                </div>
+            </div>
+        <% } %>
+    </main>
+    <footer class="explore-footer"><div class="explore-container"><a href="/">OLIO</a><span>Built for developers. Driven by innovation.</span><a href="/repos">Discover more projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></footer>
+    <script src="/script.js"></script>
+    <script src="/profile-ad.js?v=4"></script>
+</body>
+</html>

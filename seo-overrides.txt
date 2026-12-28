@@ -1,0 +1,45 @@
+{
+  "repositories": {
+    "codecrafters-io/build-your-own-x": {
+      "title": "Build Your Own X: Learn by Rebuilding Tech | OLIO",
+      "description": "Explore Build Your Own X, a collection of guides for recreating popular technologies from scratch. View the repository and download its source ZIP on OLIO.",
+      "keywords": [
+        "build your own x",
+        "learn programming",
+        "open source tutorials",
+        "software projects",
+        "GitHub repository"
+      ],
+      "imageAlt": "Build Your Own X GitHub repository on OLIO",
+      "ogTitle": "Build Your Own X — Learn by Rebuilding Tech",
+      "ogDescription": "Explore guides for recreating popular technologies from scratch, with repository details and source ZIP download on OLIO.",
+      "twitterTitle": "Build Your Own X | OLIO",
+      "twitterDescription": "Learn by recreating popular technologies with this open source guide collection.",
+      "twitterCard": "summary_large_image",
+      "robots": "index,follow,max-image-preview:large",
+      "schemaName": "Build Your Own X",
+      "schemaDescription": "A collection of guides for recreating popular technologies from scratch. Explore repository details and download the source ZIP on OLIO."
+    }
+  },
+  "talentProfiles": {
+    "scutan90": {
+      "title": "scutan90 | GitHub Developer Profile and Projects | OLIO",
+      "description": "Explore scutan90’s public GitHub profile, technologies, and selected repositories. Discover developer projects and work on OLIO.",
+      "keywords": [
+        "scutan90",
+        "GitHub developer profile",
+        "developer projects",
+        "open source repositories"
+      ],
+      "imageAlt": "scutan90 developer profile on OLIO",
+      "ogTitle": "scutan90 — Developer Profile | OLIO",
+      "ogDescription": "Explore scutan90’s public GitHub profile, technologies, and selected repositories.",
+      "twitterTitle": "scutan90 | OLIO",
+      "twitterDescription": "Discover scutan90’s GitHub profile and selected developer projects on OLIO.",
+      "twitterCard": "summary_large_image",
+      "robots": "index,follow,max-image-preview:large",
+      "schemaName": "scutan90 on OLIO",
+      "schemaDescription": "A developer profile featuring scutan90’s public GitHub work, technologies, and selected repositories."
+    }
+  }
+}

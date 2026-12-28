@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="OLIO">
+    <meta property="og:title" content="<%= seo.title %>"><meta property="og:description" content="<%= seo.description %>">
+    <meta property="og:url" content="<%= seo.canonical %>"><meta property="og:image" content="<%= seo.image %>">
+    <meta name="twitter:card" content="summary"><meta name="twitter:title" content="<%= seo.title %>"><meta name="twitter:description" content="<%= seo.description %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/repos.css?v=3"><link rel="stylesheet" href="/promote.css?v=3">
+    <script type="application/ld+json"><%- JSON.stringify(seo.schema).replace(/</g, "\\u003c") %></script>
+</head>
+<body class="explore-body promote-body">
+    <header class="site-header"><div class="layout">
+        <a href="/" aria-label="OLIO home"><img src="/logo.png" height="44" alt="OLIO" class="header-logo"></a>
+        <nav class="desktop-nav" aria-label="Main navigation"><ul><li><a href="/">Home</a></li><li><a href="/talent">Explore Talent</a></li><li><a href="/repos">Repositories</a></li><li><a href="/promote" aria-current="page">Promote Your Work</a></li><li><a href="/about">About</a></li></ul></nav>
+        <div class="buttons desktop-buttons"><a class="login-button" href="/promote">Get Started</a></div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div><div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-header"><a href="/"><img src="/logo.png" height="40" alt="OLIO"></a><button class="close-menu-btn" id="closeMenuBtn" aria-label="Close menu">&times;</button></div><nav class="mobile-nav" aria-label="Mobile navigation"><ul><li><a href="/">Home</a></li><li><a href="/talent">Explore Talent</a></li><li><a href="/repos">Repositories</a></li><li><a href="/promote">Promote Your Work</a></li><li><a href="/about">About</a></li></ul><div class="mobile-menu-buttons"><a class="login-button" href="/promote">Get Started</a></div></nav></div></header>
+
+    <main class="promote-page">
+        <section class="promote-intro promote-container">
+            <span class="promote-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> SHARE WHAT YOU BUILD</span>
+            <h1>Put your work <span>in the spotlight.</span></h1>
+            <p>Promote your freelance service or bring your GitHub repository to the OLIO community.</p>
+        </section>
+
+        <section class="promote-contact promote-container" aria-label="Contact OLIO about promotion">
+            <div class="promote-contact-panel">
+                <span class="promote-contact-heading">Have a question? Get in touch.</span>
+                <div class="promote-contact-options">
+                    <a class="promote-contact-card" href="mailto:info@olio.my">
+                        <span class="promote-contact-icon contact-email-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+                        <span class="promote-contact-copy"><span class="promote-contact-label">EMAIL</span><strong>info@olio.my</strong></span>
+                        <span class="promote-contact-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+                    <a class="promote-contact-card" href="https://wa.me/923107454676" target="_blank" rel="noopener noreferrer">
+                        <span class="promote-contact-icon contact-whatsapp-icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+                        <span class="promote-contact-copy"><span class="promote-contact-label">WHATSAPP</span><strong>0310 745 4676</strong></span>
+                        <span class="promote-contact-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="promote-choices promote-container" aria-label="Choose what to promote">
+            <button class="promote-choice-card choice-service" type="button" data-promotion-type="service">
+                <span class="choice-icon"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></span>
+                <span class="choice-label">FOR DEVELOPERS & FREELANCERS</span>
+                <h2>Promote your service</h2>
+                <p>Show people what you do, what you’re great at, and how to work with you.</p>
+                <span class="choice-action">Share your service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+            <button class="promote-choice-card choice-repository" type="button" data-promotion-type="repository">
+                <span class="choice-icon"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></span>
+                <span class="choice-label">FOR OPEN SOURCE BUILDERS</span>
+                <h2>Promote your repository</h2>
+                <p>Help developers discover your GitHub project, tool, library, or experiment.</p>
+                <span class="choice-action">Share your repository <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+        </section>
+
+        <section class="promote-details promote-container" aria-labelledby="promote-details-heading">
+            <div class="details-heading"><span class="promote-eyebrow">A GOOD PLACE TO START</span><h2 id="promote-details-heading">Make your work easy to discover.</h2><p>Give people enough context to understand what you offer and where they can explore it.</p></div>
+            <div class="promote-detail-grid">
+                <article class="promote-detail"><span class="detail-icon detail-blue"><i class="fa-solid fa-link" aria-hidden="true"></i></span><div><h3>Use a link that works</h3><p>Share a public GitHub page, portfolio, or service page so people can take a closer look.</p></div></article>
+                <article class="promote-detail"><span class="detail-icon detail-teal"><i class="fa-regular fa-message" aria-hidden="true"></i></span><div><h3>Say what makes it useful</h3><p>A clear, specific intro helps the right people understand your project or service quickly.</p></div></article>
+                <article class="promote-detail"><span class="detail-icon detail-violet"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span><div><h3>We’ll review your request</h3><p>Send your details and OLIO will review the submission before it is featured.</p></div></article>
+            </div>
+        </section>
+    </main>
+
+    <div class="promote-modal" id="promoteModal" hidden>
+        <button class="modal-backdrop" type="button" data-close-modal aria-label="Close promotion form"></button>
+        <section class="promote-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+            <button class="modal-close" type="button" data-close-modal aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <div class="modal-heading"><span class="modal-type-icon" id="modalTypeIcon"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></span><div><span class="promote-eyebrow" id="modalEyebrow">PROMOTION REQUEST</span><h2 id="modalTitle">Promote your service</h2></div></div>
+            <p class="modal-description" id="modalDescription">Tell us a little about your work. We’ll review the details before featuring it.</p>
+            <form class="promote-modal-form" id="promotionForm">
+                <input type="hidden" name="promotion_type" id="promotionType" value="service">
+                <input type="hidden" name="_subject" id="promotionSubject" value="New OLIO service promotion request">
+                <input type="hidden" name="_template" value="table">
+                <label class="promotion-honeypot" aria-hidden="true">Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+                <div class="modal-fields-row"><label class="modal-field"><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="90" placeholder="Name" required></label><label class="modal-field"><span>Email address</span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label></div>
+                <label class="modal-field"><span id="promotionTitleLabel">Service or portfolio headline</span><input name="headline" type="text" maxlength="100" placeholder="What should people know?" required></label>
+                <label class="modal-field"><span id="promotionUrlLabel">Link to your service</span><input name="work_link" type="url" maxlength="500" placeholder="https://your-portfolio.com" required></label>
+                <label class="modal-field"><span>A short description</span><textarea name="message" rows="3" maxlength="700" placeholder="What do you build or offer?" required></textarea></label>
+                <p class="modal-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Your email is sent for follow-up and won’t be shown on the public listing.</p>
+                <p class="modal-error" id="promotionError" role="alert" hidden></p>
+                <button class="modal-submit" id="promotionSubmit" type="submit">Send promotion request <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </form>
+            <div class="promotion-success" id="promotionSuccess" role="status" aria-live="polite" hidden><span class="success-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span><h3 tabindex="-1">Request sent.</h3><p>Thanks for sharing your work with OLIO. We’ll review your submission and follow up by email.</p><button type="button" class="success-close" data-close-modal>Done</button></div>
+        </section>
+    </div>
+    <script src="/script.js"></script>
+    <script src="/promote.js?v=4"></script>
+</body>
+</html>
